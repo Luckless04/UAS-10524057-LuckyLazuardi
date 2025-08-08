@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Toko Handphone</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            color: #1e3c72;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: #1e3c72;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ddd, transparent);
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .sidebar, .recommendations {
+            width: 22%;
+            background: none;
+        }
+        .main {
+            width: 56%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            margin: 10px 0;
+            border: none;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .product b {
+            display: block;
+            margin: 8px 0;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+        .product a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .product a:hover {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            transform: scale(1.05);
+        }
+        .product s {
+            color: #999;
+            font-size: 0.9em;
+        }
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+        .marquee h4 {
+            color: #e63946 !important;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LUCKY STORE</h1>
+    <p>Premium Fashion Collection</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="tentang.html">Tentang Kami</a>
+</nav>
+
+<hr class="divider">
+
+<div class="container">
+    <div class="sidebar">
+        <marquee><h4 style="color: red;">Diskon Spesial Minggu Ini!</h4></marquee>
+        <div class="product">
+            <b>Polo Shirt Oversize Rugby</b><br />
+            <img src="baju1.png" /><br />
+            <s>Rp 250.000</s> <br />
+            Rp 200.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <b>Celana Pendek Carpenter</b><br />
+            <img src="bottom1.png" /><br />
+            <s>Rp 150.000</s> <br />
+            Rp 120.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <b>Kemeja Oversize</b><br />
+            <img src="baju2.png" /><br />
+            <s>Rp 300.000</s> <br />
+            Rp 280.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <h2>Produk Kami</h2>
+        <div class="product">
+            <img src="baju1.png" /><br />
+            <b>Polo Shirt Oversize Rugby</b><br />
+            Rp 250.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="baju2.png" /><br />
+            <b>Kemeja Oversize</b><br />
+            Rp 300.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="baju3.png" /><br />
+            <b>Oversize Short Shirt</b><br />
+            Rp 400.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="baju4.png" /><br />
+            <b>Workshirt</b><br />
+            Rp 300.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="bottom1.png" /><br />
+            <b>Celana Pendek Carpenter</b><br />
+            Rp 290.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="bottom2.png" /><br />
+            <b>Celana Pendek Denim</b><br />
+            Rp 200.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="bottom3.png" /><br />
+            <b>Long Pants Cargo</b><br />
+            Rp 250.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="bottom4.png" /><br />
+            <b>Celana Pendek Carpenter Olive</b><br />
+            Rp 270.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+    </div>
+
+    <div class="recommendations">
+        <h3>Rekomendasi</h3>
+        <div class="product">
+            <b>Top</b><br />
+            <img src="baju3.png" /><br />
+            <b>Oversize Short Shirt</b><br />
+            Rp 400.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <b>Bottom</b><br />
+            <img src="bottom2.png" /><br />
+            <b>Celana Pendek Denim</b><br />
+            Rp 200.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+        <div class="product">
+            <img src="bottom3.png" /><br />
+            <b>Long Pants Cargo</b><br />
+            Rp 250.000<br />
+            <a href="transaksi.html">Beli</a>
+        </div>
+    </div>
+</div>
+
+<hr />
+<footer>
+    © 2025 Lucky Store
+</footer>
+
+</body>
+</html>

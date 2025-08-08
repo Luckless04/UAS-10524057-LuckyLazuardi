@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami</title>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        nav {
+            background-color: #f5eedc;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #27548a;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #1e3c72;
+        }
+        hr {
+            border: 1px solid #27548a;
+            margin: 20px 0;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .sidebar, .operational-hours {
+            width: 20%;
+            background-color: #f5eedc;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-content {
+            width: 60%;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .main-content img {
+            width: 250px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .operational-hours table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .operational-hours td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        footer {
+            background-color: #dda853;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tentang Kami</h1>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="tentang.html">Tentang Kami</a>
+</nav>
+
+<hr />
+
+<div class="container">
+    <div class="sidebar">
+        <h3>Ikuti Kami</h3>
+        <ul style="list-style: none; margin: 0; padding: 0">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <h3>Kontak</h3>
+        <img src="orang.jpg" alt="Orang" />
+        <p><b>Nama:</b> Lucky Lazuardi</p>
+        <p><b>Email:</b> Clothing.store@gmail.com</p>
+        <p><b>Alamat:</b> Jl. Dipatiukur, Bandung</p>
+    </div>
+    <div class="operational-hours">
+        <h3>Jam Operasional</h3>
+        <table>
+            <tr>
+                <td>Senin - Jumat</td>
+                <td>08.00 - 20.00</td>
+            </tr>
+            <tr>
+                <td>Sabtu</td>
+                <td>08.00 - 17.00</td>
+            </tr>
+            <tr>
+                <td>Minggu</td>
+                <td>Tutup</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<hr />
+<footer>
+    © 2025 Lucky Store
+</footer>
+
+</body>
+</html>

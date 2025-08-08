@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Lucky Store</title>
+    <style>
+       @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            color: #1e3c72;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: #1e3c72;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        h1, h2, h3 {
+            color: #1a237e;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.2);
+        }
+
+        button {
+            background: #1a237e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #283593;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .invoice-container {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #1a237e;
+        }
+
+        .invoice-details {
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f5f5f5;
+        }
+
+        .total-row {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .print-btn {
+            background: #4caf50;
+        }
+
+        .new-order-btn {
+            background: #ff9800;
+        }
+
+        footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        @media print {
+            header, footer, button {
+                display: none !important;
+            }
+            
+            .invoice-container {
+                display: block !important;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+  <header>
+    <h1>LUCKY STORE</h1>
+    <p>Premium Fashion Collection</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="tentang.html">Tentang Kami</a>
+</nav>
+
+    <div class="container">
+        <section class="form-section" id="orderForm">
+            <h2>Formulir Pemesanan</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="customerName">Nama Pelanggan</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Nomor Telepon</label>
+                    <input type="text" id="phoneNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product">Pilih Produk</label>
+                    <select id="product" required>
+                        <option value="">-- Pilih Produk --</option>
+                        <option value="Jaket Kulit Pria" data-price="450000">Jaket Kulit Pria - Rp 450.000</option>
+                        <option value="Kaos Polos Pria" data-price="80000">Kaos Polos Pria - Rp 80.000</option>
+                        <option value="Celana Jeans Pria" data-price="250000">Celana Jeans Pria - Rp 250.000</option>
+                        <option value="Sweater Pria" data-price="300000">Sweater Pria - Rp 300.000</option>
+                        <option value="Celana Panjang Pria" data-price="290000">Celana Panjang Pria - Rp 290.000</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Jumlah</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentMethod">Metode Pembayaran</label>
+                    <select id="paymentMethod" required>
+                        <option value="Tunai">Tunai</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="Kredit">Kredit</option>
+                        <option value="QRIS">QRIS</option>
+                    </select>
+                </div>
+                
+                <button type="button" onclick="generateInvoice()">Proses Pesanan</button>
+            </form>
+        </section>
+
+        <section class="invoice-container" id="invoiceSection">
+            <div class="invoice-header">
+                <div>
+                    <h2>INVOICE</h2>
+                    <p>Toko Pakaian Lucky</p>
+                    <p>Jl. pasir malang 4, Balaendah, Bandung Selatan</p>
+                    <p>Telp: 083835906514</p>
+                </div>
+                <div>
+                    <p><strong>No. Invoice:</strong> <span id="invoiceNumber">INV-20230001</span></p>
+                    <p><strong>Tanggal:</strong> <span id="invoiceDate">01 Januari 2023</span></p>
+                    <p><strong>Metode Pembayaran:</strong> <span id="invoicePaymentMethod">Tunai</span></p>
+                </div>
+            </div>
+            
+            <div class="invoice-details">
+                <p><strong>Nama Pelanggan:</strong> <span id="invoiceCustomerName">John Doe</span></p>
+                <p><strong>Nomor Telepon:</strong> <span id="invoicePhoneNumber">08123456789</span></p>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>Harga Satuan</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceItems">
+                    <!-- Items will be added here by JavaScript -->
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3">TOTAL</td>
+                        <td id="invoiceTotal">Rp 0</td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <div class="action-buttons">
+                <button class="print-btn" onclick="window.print()">Cetak Invoice</button>
+                <button class="new-order-btn" onclick="newOrder()">Pesanan Baru</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Toko Pakaian Lucky. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function generateInvoice() {
+            // Get form values
+            const customerName = document.getElementById('customerName').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const productSelect = document.getElementById('product');
+            const product = productSelect.options[productSelect.selectedIndex].text;
+            const price = productSelect.options[productSelect.selectedIndex].getAttribute('data-price');
+            const quantity = document.getElementById('quantity').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            // Calculate total
+            const total = parseInt(price) * parseInt(quantity);
+            
+            // Generate invoice number (simple version)
+            const now = new Date();
+            const invoiceNumber = 'INV-' + now.getFullYear() + 
+                                (now.getMonth() + 1).toString().padStart(2, '0') + 
+                                now.getDate().toString().padStart(2, '0') + 
+                                now.getHours().toString().padStart(2, '0') + 
+                                now.getMinutes().toString().padStart(2, '0') + 
+                                now.getSeconds().toString().padStart(2, '0');
+            
+            // Format date
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const invoiceDate = now.toLocaleDateString('id-ID', options);
+            
+            // Update invoice elements
+            document.getElementById('invoiceNumber').textContent = invoiceNumber;
+            document.getElementById('invoiceDate').textContent = invoiceDate;
+            document.getElementById('invoiceCustomerName').textContent = customerName;
+            document.getElementById('invoicePhoneNumber').textContent = phoneNumber;
+            document.getElementById('invoicePaymentMethod').textContent = paymentMethod;
+            
+            // Update items table
+            const invoiceItems = document.getElementById('invoiceItems');
+            invoiceItems.innerHTML = `
+                <tr>
+                    <td>${product}</td>
+                    <td>Rp ${formatNumber(price)}</td>
+                    <td>${quantity}</td>
+                    <td>Rp ${formatNumber(total)}</td>
+                </tr>
+            `;
+            
+            // Update total
+            document.getElementById('invoiceTotal').textContent = `Rp ${formatNumber(total)}`;
+            
+            // Show invoice section
+            document.getElementById('invoiceSection').style.display = 'block';
+            document.getElementById('orderForm').style.display = 'none';
+            
+            // Scroll to invoice
+            document.getElementById('invoiceSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function newOrder() {
+            // Reset form
+            document.getElementById('transactionForm').reset();
+            
+            // Hide invoice and show form
+            document.getElementById('invoiceSection').style.display = 'none';
+            document.getElementById('orderForm').style.display = 'block';
+            
+            // Scroll to form
+            document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function formatNumber(num) {
+            return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+        }
+    </script>
+</body>
+</html>
